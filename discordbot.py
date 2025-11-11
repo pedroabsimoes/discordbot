@@ -21,13 +21,13 @@ async def on_ready():
 # Mostra no chat específico quando um novo membro entra no servidor.
 @bot.event
 async def on_member_join(membro:discord.Member):
-    canal = bot.get_channel(1394714269190455353)
+    canal = bot.get_channel(ID DO CANAL)
     await canal.send(f"{membro.mention} *entrou no servidor!* **Seja Bem-Vindo(a) ☀️!**")
 
 # Ajuda com Comandos
 @bot.command()
 async def ajuda(ctx:commands.Context):
-    canal = ctx.guild.get_channel(1395374276223307883)
+    canal = ctx.guild.get_channel(ID DO CANAL)
 
     embed = discord.Embed(
         title='📘 Comandos RS Bot',
@@ -90,8 +90,8 @@ async def afk(ctx:commands.Context):
 # Spotify
 # Autenticação Spotify
 sp = Spotify(auth_manager=SpotifyClientCredentials(
-    client_id="f15bcc34d5d5424d868973ff0ec27dbd",
-    client_secret="8a37cbfbcb634affb7a67e6fad9f7ec9"
+    client_id="SPOTIFY SPECS",
+    client_secret="SPOTIFY SPECS"
 ))
 
 ffmpeg_opts = {
@@ -358,7 +358,7 @@ async def track_voice_xp():
         if leveled_up:
             level = xp_data.get(user_id, {}).get('level', '???')
             member = await bot.fetch_user(int(user_id))
-            channel = bot.get_channel(1395361788463419442)
+            channel = bot.get_channel(ID DO CANAL)
             if channel:
                 await channel.send(f'🎉 {member.mention} subiu para o nível {level} por tempo em call!') # Avisa quando alguém sobe nível
 
@@ -390,7 +390,7 @@ async def on_message(message):
 
     leveled_up = add_xp(user_id, 10)
     if leveled_up:
-        channel= bot.get_channel(1395361788463419441)
+        channel= bot.get_channel(ID DO CANAL)
         level = xp_data[user_id]['level']
         await channel.send(f'🎉 {message.author.mention} subiu para o nível {level} por mensagens!')
 
@@ -505,3 +505,4 @@ async def proxima_corrida(ctx):
 
 
 bot.run("MTM5NDU3MjYxMDA5MTg3NjQ0NA.G3eWVy.JVtxnlO2kdiHGZYSf90zkQdlsDesBjTWLETQCY")
+
